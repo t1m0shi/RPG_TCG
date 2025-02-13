@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://t7bfmdu52qlk"]
+
+[ext_resource type="Script" uid="uid://ci2uam80s63mx" path="res://scripts/Components/ExperienceComponent.gd" id="1_cs8s8"]
+
+[node name="ExperienceComponent" type="Node"]
+script = ExtResource("1_cs8s8")
+metadata/_custom_type_script = ExtResource("1_cs8s8")

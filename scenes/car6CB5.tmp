@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1pqpgsr27oww"]
+
+[ext_resource type="Script" path="res://Card2.gd" id="1_8vtnv"]
+[ext_resource type="Material" uid="uid://uwnrs00w6sub" path="res://assets/materials/fake_3D_card.tres" id="2_lr28l"]
+[ext_resource type="Texture2D" uid="uid://dsbsw3pj48h4m" path="res://assets/DALL·E 2025-02-02 13.19.55 - A pixel art design of a hexagon-shaped trading card front for a tactical RPG TCG, combining fantasy and sci-fi elements in equal measure. The frame is.png" id="3_oxibq"]
+
+[node name="Card2" type="Button"]
+modulate = Color(1, 1, 1, 0.00784314)
+anchors_preset = -1
+offset_left = 159.0
+offset_top = 138.0
+offset_right = 244.0
+offset_bottom = 235.0
+scale = Vector2(4.69098, 3.79547)
+pivot_offset = Vector2(42.4218, 48.7424)
+script = ExtResource("1_8vtnv")
+spring = 1.0
+damp = 1.0
+
+[node name="name" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CardTexture" type="TextureRect" parent="."]
+material = ExtResource("2_lr28l")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.006
+anchor_bottom = 1.0
+offset_left = -388.495
+offset_top = -429.128
+offset_right = 380.995
+offset_bottom = 446.872
+scale = Vector2(0.082946, 0.1)
+pivot_offset = Vector2(423, 477)
+texture = ExtResource("3_oxibq")
+
+[node name="Shadow" type="TextureRect" parent="."]
+visible = false
+material = ExtResource("2_lr28l")
+layout_mode = 0
+offset_right = 855.0
+offset_bottom = 973.0
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_oxibq")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2eodxkdno4p5"]
+
+[ext_resource type="PackedScene" uid="uid://62en7p4oe0jf" path="res://scenes/Board/Board_hex.tscn" id="1_br7hf"]
+
+[node name="TheBoard" type="Node"]
+
+[node name="Hexes" type="Node" parent="."]
+
+[node name="FrontLine" type="Node2D" parent="Hexes" groups=["AllyBoard"]]
+position = Vector2(539, 594)
+
+[node name="BoardHex" parent="Hexes/FrontLine" instance=ExtResource("1_br7hf")]
+
+[node name="BoardHex2" parent="Hexes/FrontLine" instance=ExtResource("1_br7hf")]
+position = Vector2(178, 0)
+
+[node name="BoardHex3" parent="Hexes/FrontLine" instance=ExtResource("1_br7hf")]
+position = Vector2(356, 0)
+
+[node name="BoardHex4" parent="Hexes/FrontLine" instance=ExtResource("1_br7hf")]
+position = Vector2(534, 0)
+
+[node name="BoardHex5" parent="Hexes/FrontLine" instance=ExtResource("1_br7hf")]
+position = Vector2(712, 0)
+
+[node name="MidLine" type="Node2D" parent="Hexes" groups=["AllyBoard"]]
+position = Vector2(449, 737)
+
+[node name="BoardHex" parent="Hexes/MidLine" instance=ExtResource("1_br7hf")]
+
+[node name="BoardHex2" parent="Hexes/MidLine" instance=ExtResource("1_br7hf")]
+position = Vector2(178, 0)
+
+[node name="BoardHex3" parent="Hexes/MidLine" instance=ExtResource("1_br7hf")]
+position = Vector2(356, 0)
+
+[node name="BoardHex4" parent="Hexes/MidLine" instance=ExtResource("1_br7hf")]
+position = Vector2(534, 0)
+
+[node name="BoardHex5" parent="Hexes/MidLine" instance=ExtResource("1_br7hf")]
+position = Vector2(712, 0)
+
+[node name="BoardHex6" parent="Hexes/MidLine" instance=ExtResource("1_br7hf")]
+position = Vector2(890, 0)
+
+[node name="BackLine" type="Node2D" parent="Hexes" groups=["AllyBoard"]]
+position = Vector2(537, 878)
+
+[node name="BoardHex" parent="Hexes/BackLine" instance=ExtResource("1_br7hf")]
+
+[node name="BoardHex2" parent="Hexes/BackLine" instance=ExtResource("1_br7hf")]
+position = Vector2(178, 0)
+
+[node name="BoardHex3" parent="Hexes/BackLine" instance=ExtResource("1_br7hf")]
+position = Vector2(356, 0)
+
+[node name="BoardHex4" parent="Hexes/BackLine" instance=ExtResource("1_br7hf")]
+position = Vector2(534, 0)
+
+[node name="BoardHex5" parent="Hexes/BackLine" instance=ExtResource("1_br7hf")]
+position = Vector2(712, 0)
+
+[editable path="Hexes/FrontLine/BoardHex"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dynvfjforgoq3"]
+
+[ext_resource type="Script" uid="uid://cc80odcfftu0k" path="res://scripts/Components/PlayerDeathComponent.gd" id="1_8cfvj"]
+
+[node name="DeathComponent" type="Node"]
+script = ExtResource("1_8cfvj")

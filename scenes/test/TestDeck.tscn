@@ -1,0 +1,131 @@
+[gd_scene load_steps=8 format=3 uid="uid://vcfwlho5bf8n"]
+
+[ext_resource type="Script" uid="uid://mv5frlq63h5u" path="res://scripts/Cards/Deck/Deck.gd" id="1_ql6c2"]
+[ext_resource type="Script" uid="uid://k04vwbty2jn0" path="res://scripts/Cards/Deck/DeckList.gd" id="2_vg6wo"]
+[ext_resource type="PackedScene" uid="uid://dj0cuafpqn4xf" path="res://scenes/test/Test Boi #1.tscn" id="3_bqii6"]
+[ext_resource type="Resource" uid="uid://bqi77vrj0wsk0" path="res://resources/player classes/PaladinClass.tres" id="3_q3rpl"]
+[ext_resource type="Script" uid="uid://c4in1kbkxab4y" path="res://scenes/test/deckholder.gd" id="4_c2lti"]
+[ext_resource type="Shader" uid="uid://dvpk63ah8i1qc" path="res://assets/shaders/3D_card_perspective.gdshader" id="6_sqoma"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qhe75"]
+resource_local_to_scene = true
+shader = ExtResource("6_sqoma")
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = false
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.0
+
+[node name="TestDeck" type="Node" node_paths=PackedStringArray("decklist")]
+script = ExtResource("1_ql6c2")
+decklist = NodePath("Decklist")
+
+[node name="Decklist" type="Node" parent="."]
+script = ExtResource("2_vg6wo")
+deck_name = "test deck"
+player_class = ExtResource("3_q3rpl")
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 3
+anchor_left = 0.846
+anchor_top = 0.721
+anchor_right = 0.959
+anchor_bottom = 0.932
+offset_left = -0.320068
+offset_top = 0.320007
+offset_right = -0.280151
+offset_bottom = 0.439941
+pivot_offset = Vector2(108, 114)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("4_c2lti")
+
+[node name="TestBoi#1" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="Physical Card" parent="Cards/TestBoi#1" index="0"]
+angle_x_max = 15.0
+angle_y_max = 15.0
+max_offset_shadow = 50.0
+spring = 600.0
+damp = 30.0
+velocity_multiplier = 0.5
+boardsnap_pos = Vector2(0, 0)
+
+[node name="Art" parent="Cards/TestBoi#1/Physical Card" index="0"]
+material = SubResource("ShaderMaterial_qhe75")
+
+[node name="Cardback" parent="Cards/TestBoi#1/Physical Card" index="1"]
+material = SubResource("ShaderMaterial_qhe75")
+
+[node name="TestBoi#2" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#3" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#4" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#5" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#6" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#7" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#8" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#9" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[node name="TestBoi#10" parent="Cards" instance=ExtResource("3_bqii6")]
+offset_left = 23.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 17.0
+mouse_filter = 2
+
+[connection signal="mouse_entered" from="Cards" to="Cards" method="_on_mouse_entered"]
+
+[editable path="Cards/TestBoi#1"]
+[editable path="Cards/TestBoi#1/Physical Card"]

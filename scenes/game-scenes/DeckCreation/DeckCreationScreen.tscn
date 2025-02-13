@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cn5eieg738qs8"]
+
+[ext_resource type="PackedScene" uid="uid://25lx23gbhx0" path="res://scenes/game-scenes/DeckCreation/DeckCreator.tscn" id="1_7iqjx"]
+
+[node name="CreateDeckScreen" type="Node"]
+
+[node name="DeckCreator" parent="." instance=ExtResource("1_7iqjx")]

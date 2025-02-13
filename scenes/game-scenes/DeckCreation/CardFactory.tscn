@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dflnawo4tn8rx"]
+
+[ext_resource type="Script" uid="uid://bp0ai71k1iib1" path="res://scripts/Cards/Deck/CardFactory.gd" id="1_vnumj"]
+[ext_resource type="Script" uid="uid://btk8jekdvrqg3" path="res://addons/godot_resource_groups/resource_group.gd" id="2_w3tpi"]
+
+[sub_resource type="Resource" id="Resource_0bctc"]
+script = ExtResource("2_w3tpi")
+base_folder = "res://scenes/game-scenes/DeckCreation/Cards/Templates"
+includes = Array[String](["*.tscn"])
+excludes = Array[String]([])
+paths = Array[String]([])
+metadata/_custom_type_script = ExtResource("2_w3tpi")
+
+[node name="CardFactory" type="Node"]
+script = ExtResource("1_vnumj")
+card_templates = SubResource("Resource_0bctc")
+metadata/_custom_type_script = ExtResource("1_vnumj")

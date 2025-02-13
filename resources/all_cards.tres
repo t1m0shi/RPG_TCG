@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResourceGroup" load_steps=2 format=3 uid="uid://dh6c45xfq2iod"]
+
+[ext_resource type="Script" uid="uid://btk8jekdvrqg3" path="res://addons/godot_resource_groups/resource_group.gd" id="1_dlmrb"]
+
+[resource]
+script = ExtResource("1_dlmrb")
+base_folder = "res://resources/card_datas"
+includes = Array[String](["*.tres"])
+excludes = Array[String]([])
+paths = Array[String](["res://resources/card_datas/timmy.tres"])
+metadata/_custom_type_script = ExtResource("1_dlmrb")

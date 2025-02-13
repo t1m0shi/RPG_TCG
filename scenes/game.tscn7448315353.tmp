@@ -1,0 +1,74 @@
+[gd_scene load_steps=12 format=3 uid="uid://d0uigi31x8j88"]
+
+[ext_resource type="PackedScene" uid="uid://buj746dhoy4mi" path="res://scenes/game-scenes/Player/player_view.tscn" id="1_bwevg"]
+[ext_resource type="Script" uid="uid://dcxruitn2fgna" path="res://scripts/GameController.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://d2eodxkdno4p5" path="res://scenes/Board/The_Board.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://c13jco3rfgo5" path="res://scenes/test/TestPlayer.tscn" id="3_iywne"]
+[ext_resource type="PackedScene" uid="uid://vcfwlho5bf8n" path="res://scenes/test/TestDeck.tscn" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bcfq8oa6l7e2e" path="res://scenes/test/TestSkillsDeck.tscn" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://btk8jekdvrqg3" path="res://addons/godot_resource_groups/resource_group.gd" id="6_u5sy4"]
+[ext_resource type="Shader" uid="uid://dvpk63ah8i1qc" path="res://assets/shaders/3D_card_perspective.gdshader" id="7_gee14"]
+
+[sub_resource type="Resource" id="Resource_gee14"]
+script = ExtResource("6_u5sy4")
+base_folder = ""
+includes = Array[String]([])
+excludes = Array[String]([])
+paths = Array[String]([])
+metadata/_custom_type_script = ExtResource("6_u5sy4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tnpc"]
+resource_local_to_scene = true
+shader = ExtResource("7_gee14")
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = false
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.0
+
+[sub_resource type="Resource" id="Resource_0tnpc"]
+script = ExtResource("6_u5sy4")
+base_folder = ""
+includes = Array[String]([])
+excludes = Array[String]([])
+paths = Array[String]([])
+metadata/_custom_type_script = ExtResource("6_u5sy4")
+
+[node name="Game" type="Node"]
+script = ExtResource("1_lnu2h")
+
+[node name="TheBoard" parent="." instance=ExtResource("2_yqjtg")]
+
+[node name="TestPlayer" parent="." node_paths=PackedStringArray("hand") instance=ExtResource("3_iywne")]
+hand = NodePath("PlayerView/UI/Hand")
+
+[node name="PlayerView" parent="TestPlayer" instance=ExtResource("1_bwevg")]
+
+[node name="TestDeck" parent="TestPlayer" instance=ExtResource("5_p57ef")]
+all_cards = SubResource("Resource_gee14")
+
+[node name="Physical Card" parent="TestPlayer/TestDeck/Cards/TestBoi#1" index="0"]
+angle_x_max = null
+angle_y_max = null
+max_offset_shadow = null
+spring = null
+damp = null
+velocity_multiplier = null
+
+[node name="Art" parent="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card" index="0"]
+material = SubResource("ShaderMaterial_0tnpc")
+
+[node name="Cardback" parent="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card" index="1"]
+material = SubResource("ShaderMaterial_0tnpc")
+
+[node name="Shadow" parent="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card" index="2"]
+material = SubResource("ShaderMaterial_0tnpc")
+
+[node name="TestSkillsDeck" parent="TestPlayer" instance=ExtResource("6_p57ef")]
+all_cards = SubResource("Resource_0tnpc")
+
+[editable path="TestPlayer/PlayerView"]
+[editable path="TestPlayer/TestDeck"]
+[editable path="TestPlayer/TestDeck/Cards/TestBoi#1"]
+[editable path="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card"]
+[editable path="TestPlayer/TestSkillsDeck"]

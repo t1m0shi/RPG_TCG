@@ -1,0 +1,88 @@
+[gd_scene load_steps=14 format=3 uid="uid://bu5tcvdj3xyev"]
+
+[ext_resource type="Script" uid="uid://bit2ex47h1spe" path="res://scripts/Cards/Unit_card.gd" id="1_y8lll"]
+[ext_resource type="PackedScene" uid="uid://d1pqpgsr27oww" path="res://scenes/game-scenes/DeckCreation/Cards/physical_card.tscn" id="2_0r35o"]
+[ext_resource type="Script" uid="uid://cy05krxoekli0" path="res://scripts/Abilities/Ability.gd" id="2_yubrr"]
+[ext_resource type="Script" uid="uid://dflloq0f1xg5r" path="res://scripts/Components/AttackComponent.gd" id="3_ninr3"]
+[ext_resource type="Script" uid="uid://hqw25pccc4o3" path="res://scripts/Abilities/Keyword.gd" id="3_yqkga"]
+[ext_resource type="Shader" uid="uid://dvpk63ah8i1qc" path="res://assets/shaders/3D_card_perspective.gdshader" id="3_yubrr"]
+[ext_resource type="Script" uid="uid://gci3nqvl0v6e" path="res://scripts/Components/HealthComponent.gd" id="4_ws3v4"]
+[ext_resource type="Script" uid="uid://bn2fofpi0tccx" path="res://scripts/Cards/Unit_Card_Data.gd" id="6_mjlt5"]
+[ext_resource type="PackedScene" uid="uid://i7ain4dr2rni" path="res://scenes/Components/target_component.tscn" id="6_ws3v4"]
+
+[sub_resource type="Resource" id="Resource_2crtt"]
+script = ExtResource("3_ninr3")
+attack_dice = 0
+attack_bonus = 0
+advantage = false
+disadvantage = false
+crit_chance = null
+crit_damage = 200.0
+attack_dice_boost = 0
+attack_mod = 0
+metadata/_custom_type_script = ExtResource("3_ninr3")
+
+[sub_resource type="Resource" id="Resource_y1qvo"]
+script = ExtResource("4_ws3v4")
+curr_hp = 0
+max_hp = 20
+shield = 0
+armor = 0
+metadata/_custom_type_script = ExtResource("4_ws3v4")
+
+[sub_resource type="Resource" id="Resource_ylk18"]
+script = ExtResource("6_mjlt5")
+attack = SubResource("Resource_2crtt")
+health = SubResource("Resource_y1qvo")
+atk_mod = 0
+health_mod = 0
+name = "placeholder name"
+cost = 0
+abilities = Array[ExtResource("2_yubrr")]([])
+types = Array[int]([])
+keywords = Array[ExtResource("3_yqkga")]([])
+cost_mod = 0
+type_mods = Array[int]([])
+keyword_mods = Array[ExtResource("3_yqkga")]([])
+ability_mods = Array[ExtResource("2_yubrr")]([])
+rarity = 0
+expansion = ""
+metadata/_custom_type_script = ExtResource("6_mjlt5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rhy3f"]
+resource_local_to_scene = true
+shader = ExtResource("3_yubrr")
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = false
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.0
+
+[node name="Unit_Card" type="Node" node_paths=PackedStringArray("target")]
+script = ExtResource("1_y8lll")
+target = NodePath("TargetComponent")
+card = SubResource("Resource_ylk18")
+
+[node name="Physical Card" parent="." instance=ExtResource("2_0r35o")]
+unique_name_in_owner = true
+angle_x_max = 15.0
+angle_y_max = 15.0
+max_offset_shadow = 50.0
+spring = 600.0
+damp = 30.0
+velocity_multiplier = 0.5
+boardsnap_pos = Vector2(0, 0)
+
+[node name="Art" parent="Physical Card" index="0"]
+material = SubResource("ShaderMaterial_rhy3f")
+
+[node name="Cardback" parent="Physical Card" index="1"]
+material = SubResource("ShaderMaterial_rhy3f")
+
+[node name="SpeedLabel" parent="Physical Card" index="8"]
+visible = false
+
+[node name="TargetComponent" parent="." instance=ExtResource("6_ws3v4")]
+unique_name_in_owner = true
+
+[editable path="Physical Card"]

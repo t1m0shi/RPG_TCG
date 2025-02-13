@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://25lx23gbhx0"]
+
+[ext_resource type="Script" uid="uid://retwvp6amywr" path="res://scripts/Cards/Deck/DeckCreator.gd" id="1_25e76"]
+
+[node name="DeckCreator" type="Node"]
+script = ExtResource("1_25e76")
+metadata/_custom_type_script = ExtResource("1_25e76")

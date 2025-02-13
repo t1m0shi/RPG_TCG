@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1pqpgsr27oww"]
+
+[ext_resource type="Script" uid="uid://crion5wh3skgj" path="res://scripts/Cards/physical_card.gd" id="1_f77sn"]
+[ext_resource type="Material" uid="uid://uwnrs00w6sub" path="res://assets/materials/fake_3D_card.tres" id="2_lr28l"]
+[ext_resource type="Texture2D" uid="uid://dsbsw3pj48h4m" path="res://assets/DALL·E 2025-02-02 13.19.55 - A pixel art design of a hexagon-shaped trading card front for a tactical RPG TCG, combining fantasy and sci-fi elements in equal measure. The frame is.png" id="3_oxibq"]
+[ext_resource type="Texture2D" uid="uid://c5t5ddh1csxtg" path="res://assets/card_shadow.png" id="4_ebxb3"]
+
+[node name="Physical Card" type="Area2D"]
+modulate = Color(1, 1, 1, 0.00784314)
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_f77sn")
+
+[node name="Art" type="TextureRect" parent="."]
+material = ExtResource("2_lr28l")
+custom_minimum_size = Vector2(170, 194)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -339.0
+offset_top = -375.0
+offset_right = 346.0
+offset_bottom = 404.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.2, 0.2)
+pivot_offset = Vector2(425, 470)
+texture = ExtResource("3_oxibq")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+visible = false
+z_as_relative = false
+position = Vector2(6.25, 101.25)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_ebxb3")
+
+[node name="Cardback" type="TextureRect" parent="."]
+visible = false
+material = ExtResource("2_lr28l")
+custom_minimum_size = Vector2(85, 97)
+anchors_preset = -1
+anchor_right = 10.687
+anchor_bottom = 12.162
+offset_left = -841.198
+offset_top = -1021.86
+offset_right = 13.8025
+offset_bottom = -48.857
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+pivot_offset = Vector2(430, 480)
+texture = ExtResource("3_oxibq")
+
+[node name="CardCollider" type="CollisionPolygon2D" parent="."]
+unique_name_in_owner = true
+polygon = PackedVector2Array(-86, -45, 1, -97, 88, -45, 89, 47, 2, 100, -85, 49)
+
+[node name="NameLabel" type="RichTextLabel" parent="."]
+offset_right = 56.0
+offset_bottom = 12.0
+text = "Name goes here"
+
+[node name="CostLabel" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AttackLabel" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TypesLabel" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AbilitiesLabel" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SpeedLabel" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TypeLabel" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthContainer" type="Container" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

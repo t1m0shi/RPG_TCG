@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerClassData" load_steps=4 format=3 uid="uid://bqi77vrj0wsk0"]
+
+[ext_resource type="Script" uid="uid://bf5634st7c1ii" path="res://scripts/Cards/CardData.gd" id="1_6ea8i"]
+[ext_resource type="Script" uid="uid://b8enabjxsqgh8" path="res://scripts/Abilities/HeroPowerData.gd" id="2_r683m"]
+[ext_resource type="Script" uid="uid://dvojr58ccnb4y" path="res://scripts/Player/PlayerClassData.gd" id="3_ywe8p"]
+
+[resource]
+script = ExtResource("3_ywe8p")
+class_cards = Array[ExtResource("1_6ea8i")]([])
+class_hero_powers = Array[ExtResource("2_r683m")]([])
+metadata/_custom_type_script = ExtResource("3_ywe8p")

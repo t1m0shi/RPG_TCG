@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://62en7p4oe0jf"]
+
+[ext_resource type="Script" uid="uid://bjvb5b5elts6k" path="res://scenes/Board/board_hex.gd" id="1_5bpkh"]
+[ext_resource type="Texture2D" uid="uid://bm6hsi85032bb" path="res://assets/Hexagon_Board_Base.png" id="1_dggm4"]
+
+[node name="BoardHex" type="StaticBody2D" groups=["boardSpace"]]
+script = ExtResource("1_5bpkh")
+
+[node name="HexSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+scale = Vector2(2.875, 3.115)
+texture = ExtResource("1_dggm4")
+
+[node name="Hovered" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.164706, 0.521569, 0.458824, 0.611765)
+texture_filter = 1
+scale = Vector2(2.875, 3.115)
+texture = ExtResource("1_dggm4")
+
+[node name="HexCollider" type="CollisionPolygon2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.1, 0.1)
+polygon = PackedVector2Array(-90, -51, 0, -99, 91, -51, 91, 47, 0, 96, -90, 49)

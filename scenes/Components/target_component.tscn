@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://i7ain4dr2rni"]
+
+[ext_resource type="Script" uid="uid://dooujro756xpi" path="res://scripts/Components/TargetComponent.gd" id="1_vi7g7"]
+
+[node name="TargetComponent" type="Node"]
+script = ExtResource("1_vi7g7")

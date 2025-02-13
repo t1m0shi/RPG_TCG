@@ -1,0 +1,90 @@
+[gd_scene load_steps=13 format=3 uid="uid://dj0cuafpqn4xf"]
+
+[ext_resource type="Script" uid="uid://bit2ex47h1spe" path="res://scripts/Cards/Unit_card.gd" id="1_svdyw"]
+[ext_resource type="Script" uid="uid://cy05krxoekli0" path="res://scripts/Abilities/Ability.gd" id="2_qxhp3"]
+[ext_resource type="PackedScene" uid="uid://d1pqpgsr27oww" path="res://scenes/game-scenes/DeckCreation/Cards/physical_card.tscn" id="3_bnkn3"]
+[ext_resource type="Script" uid="uid://dflloq0f1xg5r" path="res://scripts/Components/AttackComponent.gd" id="3_lsv5l"]
+[ext_resource type="Shader" uid="uid://dvpk63ah8i1qc" path="res://assets/shaders/3D_card_perspective.gdshader" id="4_4kwuy"]
+[ext_resource type="Script" uid="uid://gci3nqvl0v6e" path="res://scripts/Components/HealthComponent.gd" id="4_k3lia"]
+[ext_resource type="Script" uid="uid://hqw25pccc4o3" path="res://scripts/Abilities/Keyword.gd" id="5_8cj3k"]
+[ext_resource type="Script" uid="uid://bn2fofpi0tccx" path="res://scripts/Cards/Unit_Card_Data.gd" id="6_pfgmt"]
+
+[sub_resource type="Resource" id="Resource_0lwfw"]
+script = ExtResource("3_lsv5l")
+attack_dice = 0
+attack_bonus = 0
+advantage = false
+disadvantage = false
+crit_chance = null
+crit_damage = 200.0
+attack_dice_boost = 0
+attack_mod = 0
+metadata/_custom_type_script = ExtResource("3_lsv5l")
+
+[sub_resource type="Resource" id="Resource_lkf2x"]
+script = ExtResource("4_k3lia")
+curr_hp = 0
+max_hp = 20
+shield = 0
+armor = 0
+metadata/_custom_type_script = ExtResource("4_k3lia")
+
+[sub_resource type="Resource" id="Resource_orh21"]
+script = ExtResource("6_pfgmt")
+attack = SubResource("Resource_0lwfw")
+health = SubResource("Resource_lkf2x")
+atk_mod = 0
+health_mod = 0
+name = "placeholder name"
+cost = 1
+abilities = Array[ExtResource("2_qxhp3")]([])
+types = Array[int]([])
+keywords = Array[ExtResource("5_8cj3k")]([])
+cost_mod = 0
+type_mods = Array[int]([])
+keyword_mods = Array[ExtResource("5_8cj3k")]([])
+ability_mods = Array[ExtResource("2_qxhp3")]([])
+rarity = 0
+expansion = ""
+metadata/_custom_type_script = ExtResource("6_pfgmt")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6t500"]
+resource_local_to_scene = true
+shader = ExtResource("4_4kwuy")
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = false
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.0
+
+[node name="TestBoi#1" type="Control"]
+custom_minimum_size = Vector2(120, 194)
+layout_mode = 3
+anchors_preset = 0
+pivot_offset = Vector2(88, 98)
+script = ExtResource("1_svdyw")
+card = SubResource("Resource_orh21")
+
+[node name="Physical Card" parent="." instance=ExtResource("3_bnkn3")]
+unique_name_in_owner = true
+position = Vector2(87, 93)
+angle_x_max = 15.0
+angle_y_max = 15.0
+max_offset_shadow = 50.0
+spring = 600.0
+damp = 30.0
+velocity_multiplier = 0.5
+boardsnap_pos = Vector2(0, 0)
+
+[node name="Art" parent="Physical Card" index="0"]
+material = SubResource("ShaderMaterial_6t500")
+offset_top = -374.0
+offset_bottom = 405.0
+
+[node name="Cardback" parent="Physical Card" index="1"]
+material = SubResource("ShaderMaterial_6t500")
+
+[node name="SpeedLabel" parent="Physical Card" index="8"]
+visible = false
+
+[editable path="Physical Card"]

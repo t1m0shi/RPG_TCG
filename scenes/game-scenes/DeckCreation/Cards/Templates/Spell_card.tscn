@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://dq4mlqx5fcfpc"]
+
+[ext_resource type="Script" uid="uid://hsl8lossro4t" path="res://scripts/Cards/Spell_card.gd" id="1_qc32s"]
+[ext_resource type="PackedScene" uid="uid://d1pqpgsr27oww" path="res://scenes/game-scenes/DeckCreation/Cards/physical_card.tscn" id="2_hocw3"]
+[ext_resource type="Shader" uid="uid://dvpk63ah8i1qc" path="res://assets/shaders/3D_card_perspective.gdshader" id="3_xaflj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aat83"]
+resource_local_to_scene = true
+shader = ExtResource("3_xaflj")
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = false
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.0
+
+[node name="Spell_Card" type="Node"]
+script = ExtResource("1_qc32s")
+
+[node name="Physical Card" parent="." instance=ExtResource("2_hocw3")]
+unique_name_in_owner = true
+
+[node name="Art" parent="Physical Card" index="0"]
+material = SubResource("ShaderMaterial_aat83")
+
+[node name="Cardback" parent="Physical Card" index="1"]
+material = SubResource("ShaderMaterial_aat83")
+
+[node name="Shadow" parent="Physical Card" index="2"]
+material = SubResource("ShaderMaterial_aat83")
+
+[node name="AttackLabel" parent="Physical Card" index="5"]
+visible = false
+
+[node name="TypesLabel" parent="Physical Card" index="6"]
+visible = false
+
+[node name="HealthContainer" parent="Physical Card" index="9"]
+visible = false
+
+[editable path="Physical Card"]

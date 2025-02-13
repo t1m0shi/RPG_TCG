@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://lmldtubb7s4f"]
+
+[ext_resource type="Script" uid="uid://dfoljcpp5gt8e" path="res://scripts/Components/MoneyComponent.gd" id="1_iyo1j"]
+
+[node name="MoneyComponent" type="Node"]
+script = ExtResource("1_iyo1j")

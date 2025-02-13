@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://daohitb1mn0jk"]
+
+[ext_resource type="Script" uid="uid://beh1bp8ybcqen" path="res://scripts/Player/PlayerHand.gd" id="1_qt4o5"]
+
+[node name="Player_Hand" type="Container"]
+custom_minimum_size = Vector2(0, 100)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+script = ExtResource("1_qt4o5")
+
+[node name="CardHolder" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8

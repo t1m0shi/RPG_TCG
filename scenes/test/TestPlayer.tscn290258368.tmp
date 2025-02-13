@@ -1,0 +1,36 @@
+[gd_scene load_steps=9 format=3 uid="uid://c13jco3rfgo5"]
+
+[ext_resource type="Script" uid="uid://sevnbidskvwp" path="res://scripts/Player/Player.gd" id="1_e446u"]
+[ext_resource type="PackedScene" uid="uid://dska3dyam6b7y" path="res://scenes/Components/mana_component.tscn" id="3_3wc0l"]
+[ext_resource type="PackedScene" uid="uid://i7ain4dr2rni" path="res://scenes/Components/target_component.tscn" id="4_u0h8q"]
+[ext_resource type="PackedScene" uid="uid://c4yr2p7foiy1w" path="res://scenes/Components/money_component.tscn" id="5_52213"]
+[ext_resource type="PackedScene" uid="uid://saso75a8fnpa" path="res://scenes/Components/experience_component.tscn" id="6_00acj"]
+[ext_resource type="PackedScene" uid="uid://ypwnx4vn66bx" path="res://scenes/game-scenes/Player/HeroPower.tscn" id="7_ste42"]
+[ext_resource type="PackedScene" uid="uid://droqqj6q7xmn3" path="res://scenes/Components/draw_component.tscn" id="8_3le8b"]
+[ext_resource type="PackedScene" uid="uid://dynvfjforgoq3" path="res://scenes/Components/player_death_component.tscn" id="9_81d1h"]
+
+[node name="TestPlayer" type="Node" node_paths=PackedStringArray("mana", "target", "money", "experience", "drawer", "heroPower", "death")]
+script = ExtResource("1_e446u")
+health = Object(Node,"_import_path":NodePath(""),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://scripts/Components/HealthComponent.gd"),"curr_hp":0,"max_hp":20,"shield":0,"armor":0)
+
+mana = NodePath("ManaComponent")
+target = NodePath("TargetComponent")
+money = NodePath("MoneyComponent")
+experience = NodePath("ExperienceComponent")
+drawer = NodePath("DrawComponent")
+heroPower = NodePath("HeroPower")
+death = NodePath("DeathComponent")
+
+[node name="ManaComponent" parent="." instance=ExtResource("3_3wc0l")]
+
+[node name="TargetComponent" parent="." instance=ExtResource("4_u0h8q")]
+
+[node name="MoneyComponent" parent="." instance=ExtResource("5_52213")]
+
+[node name="ExperienceComponent" parent="." instance=ExtResource("6_00acj")]
+
+[node name="HeroPower" parent="." instance=ExtResource("7_ste42")]
+
+[node name="DrawComponent" parent="." instance=ExtResource("8_3le8b")]
+
+[node name="DeathComponent" parent="." instance=ExtResource("9_81d1h")]

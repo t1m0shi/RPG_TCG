@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://brgjiy0bfk5jn"]
+
+[ext_resource type="Script" uid="uid://mv5frlq63h5u" path="res://scripts/Cards/Deck/Deck.gd" id="1_wwpsg"]
+[ext_resource type="Script" uid="uid://k04vwbty2jn0" path="res://scripts/Cards/Deck/DeckList.gd" id="2_fh3vr"]
+
+[node name="Deck" type="Node" node_paths=PackedStringArray("cards_holder", "decklist")]
+script = ExtResource("1_wwpsg")
+cards_holder = NodePath("Cards")
+decklist = NodePath("Decklist")
+
+[node name="Decklist" type="Node" parent="."]
+script = ExtResource("2_fh3vr")
+
+[node name="Cards" type="Node" parent="."]

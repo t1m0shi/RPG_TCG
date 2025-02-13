@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://ypwnx4vn66bx"]
+
+[ext_resource type="Script" uid="uid://dlvlf5jm56mol" path="res://scripts/Cards/HeroPower.gd" id="1_gdex3"]
+[ext_resource type="Script" uid="uid://ci2uam80s63mx" path="res://scripts/Components/ExperienceComponent.gd" id="1_vovym"]
+
+[node name="HeroPower" type="Node"]
+script = ExtResource("1_gdex3")
+metadata/_custom_type_script = ExtResource("1_vovym")

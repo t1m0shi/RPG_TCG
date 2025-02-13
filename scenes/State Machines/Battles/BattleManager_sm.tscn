@@ -1,0 +1,56 @@
+[gd_scene load_steps=13 format=3 uid="uid://d3c4erx8yv7ss"]
+
+[ext_resource type="Script" uid="uid://cbkk2tkdmlj23" path="res://scenes/State Machines/StateMachine.gd" id="1_bll53"]
+[ext_resource type="Script" uid="uid://1iuk4x6mvf7r" path="res://scenes/State Machines/Battles/battle_manager.gd" id="1_u6y67"]
+[ext_resource type="Script" uid="uid://djgjk6l80t4p" path="res://scenes/State Machines/Battles/dawn.gd" id="3_l3bur"]
+[ext_resource type="Script" uid="uid://dw8y1bgq1qpin" path="res://scenes/State Machines/Battles/initializeState.gd" id="3_lmp62"]
+[ext_resource type="Script" uid="uid://dee1on1r611nj" path="res://scenes/State Machines/State.gd" id="4_lmp62"]
+[ext_resource type="Script" uid="uid://cjn281lv08bea" path="res://scenes/State Machines/Battles/breakfast.gd" id="5_oi7c5"]
+[ext_resource type="Script" uid="uid://dneucu2hansyi" path="res://scenes/State Machines/Battles/morning.gd" id="6_tdaq0"]
+[ext_resource type="Script" uid="uid://d18ovjgxv6wam" path="res://scenes/State Machines/Battles/combat.gd" id="7_6xb2t"]
+[ext_resource type="Script" uid="uid://csysxlwf687d0" path="res://scenes/State Machines/Battles/afternoon.gd" id="8_lq01p"]
+[ext_resource type="Script" uid="uid://flc0yj0odaqv" path="res://scenes/State Machines/Battles/respite.gd" id="9_5cfin"]
+[ext_resource type="Script" uid="uid://btxt6afcdpog1" path="res://scenes/State Machines/Battles/dinner.gd" id="10_hiyqc"]
+[ext_resource type="Script" uid="uid://dtulduxkivm0t" path="res://scenes/State Machines/Battles/night.gd" id="11_d1gk4"]
+
+[node name="BattleManagerSm" type="Node" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_u6y67")
+initial_state = NodePath("Initialize")
+metadata/_custom_type_script = ExtResource("1_bll53")
+
+[node name="Initialize" type="Node" parent="." node_paths=PackedStringArray("on_initialize_complete_load")]
+script = ExtResource("3_lmp62")
+on_initialize_complete_load = NodePath("../Dawn")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Dawn" type="Node" parent="."]
+script = ExtResource("3_l3bur")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Breakfast" type="Node" parent="."]
+script = ExtResource("5_oi7c5")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Morning" type="Node" parent="."]
+script = ExtResource("6_tdaq0")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("7_6xb2t")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Afternoon" type="Node" parent="."]
+script = ExtResource("8_lq01p")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Respite" type="Node" parent="."]
+script = ExtResource("9_5cfin")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Dinner" type="Node" parent="."]
+script = ExtResource("10_hiyqc")
+metadata/_custom_type_script = ExtResource("4_lmp62")
+
+[node name="Night" type="Node" parent="."]
+script = ExtResource("11_d1gk4")
+metadata/_custom_type_script = ExtResource("4_lmp62")

@@ -1,0 +1,28 @@
+#Sends signals that the game can globally pick up on
+extends Node
+
+signal turn_change(active_player:Player)
+signal day_begin()
+signal day_end()
+#signal battle_phase_change(phase:State)
+signal player_action_state_change(new_state)
+signal game_state_change(new_state)
+signal card_played(card:Card)
+#signal unit_death(card:UnitCard)
+#signal unit_enter(card:UnitCard)
+#signal unit_attack(card:UnitCard)
+signal spell_cast(card:SpellCard)
+signal spell_resolved(card:SpellCard)
+signal healed(event_data)
+signal overhealed(event_data)
+signal damage_dealt(event_data) #will need to handle whether it hits player or unit
+signal cards_in_hand_change()
+signal card_drawn(event_data)
+signal card_discarded(event_data)
+signal gain_mana(amount:int)
+signal lose_mana(amount:int)
+signal gain_money(amount:int)
+signal lose_money(amount:int)
+signal gain_exp(amount:int)
+signal level_up(player:Player)
+signal hero_power_used(source:Player, _target:TargetComponent)

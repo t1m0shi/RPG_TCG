@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="UnitCardData" load_steps=8 format=3 uid="uid://ut2eased6ydh"]
+
+[ext_resource type="Script" uid="uid://cy05krxoekli0" path="res://scripts/Abilities/Ability.gd" id="1_gi0dp"]
+[ext_resource type="Script" uid="uid://hqw25pccc4o3" path="res://scripts/Abilities/Keyword.gd" id="2_mpmdr"]
+[ext_resource type="Script" uid="uid://dflloq0f1xg5r" path="res://scripts/Components/AttackComponent.gd" id="2_n852e"]
+[ext_resource type="Script" uid="uid://gci3nqvl0v6e" path="res://scripts/Components/HealthComponent.gd" id="3_3cwwf"]
+[ext_resource type="Script" uid="uid://bn2fofpi0tccx" path="res://scripts/Cards/Unit_Card_Data.gd" id="3_n852e"]
+
+[sub_resource type="Resource" id="Resource_n852e"]
+script = ExtResource("2_n852e")
+attack_dice = 0
+attack_bonus = 0
+advantage = false
+disadvantage = false
+crit_chance = 0.0
+crit_damage = 200.0
+attack_dice_boost = 0
+attack_mod = 0
+metadata/_custom_type_script = ExtResource("2_n852e")
+
+[sub_resource type="Resource" id="Resource_esnne"]
+script = ExtResource("3_3cwwf")
+curr_hp = 0
+max_hp = 20
+shield = 0
+armor = 0
+metadata/_custom_type_script = ExtResource("3_3cwwf")
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("3_n852e")
+attack = SubResource("Resource_n852e")
+health = SubResource("Resource_esnne")
+atk_mod = 0
+health_mod = 0
+name = "Timmy"
+cost = 1
+abilities = Array[ExtResource("1_gi0dp")]([])
+types = Array[int]([])
+keywords = Array[ExtResource("2_mpmdr")]([])
+cost_mod = 0
+type_mods = Array[int]([])
+keyword_mods = Array[ExtResource("2_mpmdr")]([])
+ability_mods = Array[ExtResource("1_gi0dp")]([])
+rarity = 0
+expansion = ""
+metadata/_custom_type_script = ExtResource("3_n852e")

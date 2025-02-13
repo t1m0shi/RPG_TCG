@@ -1,0 +1,41 @@
+[gd_scene load_steps=10 format=3 uid="uid://c13jco3rfgo5"]
+
+[ext_resource type="Script" uid="uid://sevnbidskvwp" path="res://scripts/Player/Player.gd" id="1_e446u"]
+[ext_resource type="Script" uid="uid://gci3nqvl0v6e" path="res://scripts/Components/HealthComponent.gd" id="2_81d1h"]
+[ext_resource type="Script" uid="uid://bd1aogxvjcvy0" path="res://scripts/Components/ManaComponent.gd" id="3_1l7mg"]
+[ext_resource type="PackedScene" uid="uid://i7ain4dr2rni" path="res://scenes/Components/target_component.tscn" id="4_u0h8q"]
+[ext_resource type="PackedScene" uid="uid://ypwnx4vn66bx" path="res://scenes/game-scenes/Player/HeroPower.tscn" id="7_ste42"]
+[ext_resource type="PackedScene" uid="uid://droqqj6q7xmn3" path="res://scenes/Components/draw_component.tscn" id="8_3le8b"]
+[ext_resource type="PackedScene" uid="uid://dynvfjforgoq3" path="res://scenes/Components/player_death_component.tscn" id="9_81d1h"]
+
+[sub_resource type="Resource" id="Resource_pblbs"]
+script = ExtResource("2_81d1h")
+curr_hp = 0
+max_hp = 20
+shield = 0
+armor = 0
+metadata/_custom_type_script = ExtResource("2_81d1h")
+
+[sub_resource type="Resource" id="Resource_3le8b"]
+script = ExtResource("3_1l7mg")
+curr_mana = 0
+max_mana = 0
+metadata/_custom_type_script = ExtResource("3_1l7mg")
+
+[node name="TestPlayer" type="Node" node_paths=PackedStringArray("target", "drawer", "heroPower", "death")]
+script = ExtResource("1_e446u")
+health = SubResource("Resource_pblbs")
+mana = SubResource("Resource_3le8b")
+target = NodePath("TargetComponent")
+money = null
+drawer = NodePath("DrawComponent")
+heroPower = NodePath("HeroPower")
+death = NodePath("DeathComponent")
+
+[node name="TargetComponent" parent="." instance=ExtResource("4_u0h8q")]
+
+[node name="DrawComponent" parent="." instance=ExtResource("8_3le8b")]
+
+[node name="DeathComponent" parent="." instance=ExtResource("9_81d1h")]
+
+[node name="HeroPower" parent="." instance=ExtResource("7_ste42")]

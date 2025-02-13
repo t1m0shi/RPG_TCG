@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://brbnf2jvw2d07"]
+
+[ext_resource type="Script" uid="uid://ph0tsj7xtx64" path="res://scenes/State Machines/Turns/turn_manager.gd" id="1_gww6p"]
+
+[node name="TurnManager_sm" type="Node"]
+script = ExtResource("1_gww6p")
