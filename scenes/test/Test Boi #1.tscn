@@ -68,23 +68,16 @@ card = SubResource("Resource_orh21")
 [node name="Physical Card" parent="." instance=ExtResource("3_bnkn3")]
 unique_name_in_owner = true
 position = Vector2(87, 93)
-angle_x_max = 15.0
-angle_y_max = 15.0
-max_offset_shadow = 50.0
-spring = 600.0
-damp = 30.0
-velocity_multiplier = 0.5
-boardsnap_pos = Vector2(0, 0)
 
 [node name="Art" parent="Physical Card" index="0"]
 material = SubResource("ShaderMaterial_6t500")
 offset_top = -374.0
 offset_bottom = 405.0
 
-[node name="Cardback" parent="Physical Card" index="1"]
+[node name="Cardback" parent="Physical Card" index="2"]
 material = SubResource("ShaderMaterial_6t500")
 
-[node name="SpeedLabel" parent="Physical Card" index="8"]
+[node name="SpeedLabel" parent="Physical Card" index="9"]
 visible = false
 
 [editable path="Physical Card"]

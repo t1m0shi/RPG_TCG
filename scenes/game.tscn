@@ -73,19 +73,10 @@ metadata/_edit_use_anchors_ = true
 cards_holder = NodePath("Cards")
 all_cards = SubResource("Resource_gee14")
 
-[node name="Physical Card" parent="TestPlayer/TestDeck/Cards/TestBoi#1" index="0"]
-angle_x_max = 15.0
-angle_y_max = 15.0
-max_offset_shadow = 50.0
-spring = 600.0
-damp = 30.0
-velocity_multiplier = 0.5
-boardsnap_pos = Vector2(0, 0)
-
 [node name="Art" parent="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card" index="0"]
 material = SubResource("ShaderMaterial_0tnpc")
 
-[node name="Cardback" parent="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card" index="1"]
+[node name="Cardback" parent="TestPlayer/TestDeck/Cards/TestBoi#1/Physical Card" index="2"]
 material = SubResource("ShaderMaterial_0tnpc")
 
 [node name="TestSkillsDeck" parent="TestPlayer" instance=ExtResource("6_p57ef")]

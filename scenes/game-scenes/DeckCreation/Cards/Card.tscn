@@ -18,30 +18,23 @@ script = ExtResource("1_fuf7v")
 
 [node name="Physical Card" parent="." instance=ExtResource("2_h2gnj")]
 unique_name_in_owner = true
-angle_x_max = 15.0
-angle_y_max = 15.0
-max_offset_shadow = 50.0
-spring = 600.0
-damp = 30.0
-velocity_multiplier = 0.5
-boardsnap_pos = Vector2(0, 0)
 
 [node name="Art" parent="Physical Card" index="0"]
 material = SubResource("ShaderMaterial_40ytf")
 
-[node name="Cardback" parent="Physical Card" index="1"]
+[node name="Cardback" parent="Physical Card" index="2"]
 material = SubResource("ShaderMaterial_40ytf")
 
-[node name="AttackLabel" parent="Physical Card" index="5"]
+[node name="AttackLabel" parent="Physical Card" index="6"]
 visible = false
 
-[node name="TypesLabel" parent="Physical Card" index="6"]
+[node name="TypesLabel" parent="Physical Card" index="7"]
 visible = false
 
-[node name="SpeedLabel" parent="Physical Card" index="8"]
+[node name="SpeedLabel" parent="Physical Card" index="9"]
 visible = false
 
-[node name="HealthContainer" parent="Physical Card" index="10"]
+[node name="HealthContainer" parent="Physical Card" index="11"]
 visible = false
 
 [editable path="Physical Card"]

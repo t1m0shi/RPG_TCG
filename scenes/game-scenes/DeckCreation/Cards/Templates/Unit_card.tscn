@@ -65,21 +65,14 @@ card = SubResource("Resource_ylk18")
 
 [node name="Physical Card" parent="." instance=ExtResource("2_0r35o")]
 unique_name_in_owner = true
-angle_x_max = 15.0
-angle_y_max = 15.0
-max_offset_shadow = 50.0
-spring = 600.0
-damp = 30.0
-velocity_multiplier = 0.5
-boardsnap_pos = Vector2(0, 0)
 
 [node name="Art" parent="Physical Card" index="0"]
 material = SubResource("ShaderMaterial_rhy3f")
 
-[node name="Cardback" parent="Physical Card" index="1"]
+[node name="Cardback" parent="Physical Card" index="2"]
 material = SubResource("ShaderMaterial_rhy3f")
 
-[node name="SpeedLabel" parent="Physical Card" index="8"]
+[node name="SpeedLabel" parent="Physical Card" index="9"]
 visible = false
 
 [node name="TargetComponent" parent="." instance=ExtResource("6_ws3v4")]
